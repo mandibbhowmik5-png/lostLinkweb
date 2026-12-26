@@ -41,26 +41,3 @@ services:
         sync: false
       - key: SEPOLIA_RPC_URL
         sync: false
-
-  # Frontend SPA (React + Vite + Tailwind CSS)
-  - type: web
-    name: lostlink-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        sync: false
-      - key: VITE_CONTRACT_ADDRESS
-        value: "0x5118a6d3019fB4Ad4859Bc48d6348feb345ca714"
-      - key: VITE_CHAIN_ID
-        value: "11155111"
-      - key: VITE_CHAIN_NAME
-        value: Sepolia
-      - key: VITE_EXPLORER_URL
-        value: https://sepolia.etherscan.io
