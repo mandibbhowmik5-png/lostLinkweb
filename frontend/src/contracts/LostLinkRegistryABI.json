@@ -1,0 +1,17 @@
+[
+  "function contractOwner() view returns (address)",
+  "function paused() view returns (bool)",
+  "function totalItems() view returns (uint256)",
+  "function computeItemId(address owner, bytes32 itemHash, bytes32 clientRefHash) pure returns (bytes32)",
+  "function registerItem(bytes32 itemHash, bytes32 clientRefHash, uint8 initialStatus) returns (bytes32)",
+  "function updateRecoveryStatus(bytes32 itemId, uint8 newStatus, address finderAddress)",
+  "function transferItemOwnership(bytes32 itemId, address newOwner)",
+  "function verifyItem(bytes32 itemId, bytes32 expectedHash) view returns (bool exists, bool hashMatches, address owner, uint8 status, uint256 registeredAt, uint256 updatedAt)",
+  "function verifyOwnership(bytes32 itemId, address claimedOwner) view returns (bool)",
+  "function getItem(bytes32 itemId) view returns (tuple(bytes32 itemId, bytes32 itemHash, address owner, address finder, uint8 status, uint256 registeredAt, uint256 updatedAt, bool exists))",
+  "function isHashRegistered(bytes32 itemHash) view returns (bool)",
+  "function getItemsByOwner(address owner) view returns (bytes32[])",
+  "event ItemRegistered(bytes32 indexed itemId, bytes32 indexed itemHash, address indexed owner, uint8 status, uint256 timestamp)",
+  "event ItemStatusUpdated(bytes32 indexed itemId, uint8 previousStatus, uint8 newStatus, address indexed updatedBy, address finder, uint256 timestamp)",
+  "event ItemOwnershipTransferred(bytes32 indexed itemId, address indexed previousOwner, address indexed newOwner, uint256 timestamp)"
+]

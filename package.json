@@ -1,0 +1,16 @@
+{
+  "name": "lostlink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LostLink - Complete Web3 Lost & Found Platform (Find it. Verify it. Return it.)",
+  "scripts": {
+    "contracts:compile": "npm --prefix contracts run compile",
+    "contracts:test": "npm --prefix contracts test",
+    "contracts:deploy:local": "npm --prefix contracts run deploy:local",
+    "contracts:deploy:sepolia": "npm --prefix contracts run deploy:sepolia",
+    "backend:dev": "npm --prefix backend run dev",
+    "backend:start": "npm --prefix backend start",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  }
+}
