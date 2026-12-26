@@ -2,13 +2,16 @@ require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
 
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL || "";
-const DEPLOYER_PRIVATE_KEY = process.env.DEPLOYER_PRIVATE_KEY || "";
+const rawPrivateKey = (process.env.DEPLOYER_PRIVATE_KEY || "").trim();
+const DEPLOYER_PRIVATE_KEY = rawPrivateKey
+  ? rawPrivateKey.startsWith("0x")
+    ? rawPrivateKey
+    : `0x${rawPrivateKey}`
+  : "";
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "";
 
 const hasValidKey =
-  DEPLOYER_PRIVATE_KEY &&
-  DEPLOYER_PRIVATE_KEY.startsWith("0x") &&
-  DEPLOYER_PRIVATE_KEY.length === 66 &&
+  /^0x[0-9a-fA-F]{64}$/.test(DEPLOYER_PRIVATE_KEY) &&
   DEPLOYER_PRIVATE_KEY !==
     "0x0000000000000000000000000000000000000000000000000000000000000000";
 
