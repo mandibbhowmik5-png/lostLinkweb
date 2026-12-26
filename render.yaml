@@ -1,0 +1,66 @@
+services:
+  # Backend REST API (Node.js + Express + MongoDB Atlas)
+  - type: web
+    name: lostlink-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CHAIN_ID
+        value: "11155111"
+      - key: CONTRACT_ADDRESS
+        value: "0x5118a6d3019fB4Ad4859Bc48d6348feb345ca714"
+      - key: EXPLORER_BASE_URL
+        value: https://sepolia.etherscan.io
+      - key: BREVO_SENDER_NAME
+        value: LostLink
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: SEPOLIA_RPC_URL
+        sync: false
+
+  # Frontend SPA (React + Vite + Tailwind CSS)
+  - type: web
+    name: lostlink-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_CONTRACT_ADDRESS
+        value: "0x5118a6d3019fB4Ad4859Bc48d6348feb345ca714"
+      - key: VITE_CHAIN_ID
+        value: "11155111"
+      - key: VITE_CHAIN_NAME
+        value: Sepolia
+      - key: VITE_EXPLORER_URL
+        value: https://sepolia.etherscan.io
