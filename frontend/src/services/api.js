@@ -3,7 +3,7 @@ import { env } from "../config/env";
 
 const api = axios.create({
   baseURL: env.apiUrl,
-  timeout: 25000,
+  timeout: 65000,
 });
 
 api.interceptors.request.use((config) => {
