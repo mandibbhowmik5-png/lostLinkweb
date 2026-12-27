@@ -51,6 +51,16 @@ app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 
 app.use("/api", apiLimiter);
 
+// Root status response
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    service: "LostLink API",
+    tagline: "Find it. Verify it. Return it.",
+    health: "/api/health",
+  });
+});
+
 // Health check for Render
 app.get("/api/health", (req, res) => {
   res.json({

@@ -1,5 +1,8 @@
+const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").trim().replace(/\/+$/, "");
+const normalizedApiUrl = rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`;
+
 export const env = {
-  apiUrl: (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, ""),
+  apiUrl: normalizedApiUrl,
   contractAddress: import.meta.env.VITE_CONTRACT_ADDRESS || "",
   chainId: Number(import.meta.env.VITE_CHAIN_ID) || 11155111,
   chainName: import.meta.env.VITE_CHAIN_NAME || "Sepolia",
