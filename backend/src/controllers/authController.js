@@ -121,19 +121,32 @@ exports.verifyEmail = asyncHandler(async (req, res) => {
   const hashed = hashToken(token);
   const user = await User.findOne({
     emailVerificationToken: hashed,
-    emailVerificationExpires: { $gt: new Date() },
   }).select("+emailVerificationToken +emailVerificationExpires");
 
   if (!user) {
     return res.status(400).json({
       success: false,
-      message: "Invalid or expired email verification link.",
+      message: "Invalid or expired email verification link. Please request a new one.",
+    });
+  }
+
+  if (user.isEmailVerified) {
+    return res.json({
+      success: true,
+      message: "Your email address is already verified!",
+      user: user.toSafeJSON(),
+    });
+  }
+
+  if (user.emailVerificationExpires && user.emailVerificationExpires < new Date()) {
+    return res.status(400).json({
+      success: false,
+      message: "This verification link has expired. Please request a new verification email.",
     });
   }
 
   user.isEmailVerified = true;
-  user.emailVerificationToken = undefined;
-  user.emailVerificationExpires = undefined;
+  // Keep hashed token until expiration so email scanners or double-clicks still succeed cleanly
   await user.save({ validateBeforeSave: false });
 
   res.json({
